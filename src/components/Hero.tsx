@@ -11,9 +11,25 @@ export function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      {/* Background Image with Overlays */}
+      <div className="absolute inset-0 z-0">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt="Hero Background"
+            fill
+            priority
+            className="object-cover opacity-30 grayscale contrast-125"
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/40 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-80" />
+      </div>
+
       {/* Background Decorative Elements */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] pointer-events-none z-1" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none z-1" />
       
       <div className="container relative z-10 px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="text-left">
@@ -42,7 +58,7 @@ export function Hero() {
         </div>
 
         <div className="relative hidden lg:block animate-in fade-in zoom-in duration-1000 delay-500">
-          <div className="relative w-full aspect-square max-w-[500px] mx-auto float-animation">
+          <div className="relative w-full aspect-square max-w-[450px] mx-auto float-animation">
             {/* Multi-layered decorative frames */}
             <div className="absolute inset-0 glass-card squircle rotate-6 scale-95 opacity-50" />
             <div className="absolute inset-0 glass-card squircle -rotate-3 scale-105 opacity-30 border-accent/20" />
