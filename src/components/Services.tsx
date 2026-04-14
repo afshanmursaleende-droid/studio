@@ -12,7 +12,8 @@ const services = [
   {
     icon: Zap,
     title: "Digital Performance",
-    desc: "High-velocity campaign management with data-driven surgical precision."
+    desc: "High-velocity campaign management with data-driven surgical precision.",
+    hasProgress: true
   },
   {
     icon: Search,
@@ -28,27 +29,32 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="py-32 px-6 bg-white/[0.02]">
+    <section id="services" className="py-40 px-6">
       <div className="container mx-auto">
-        <div className="max-w-2xl mb-20 scroll-reveal">
-          <h2 className="text-sm font-bold tracking-[0.3em] text-accent mb-6">SERVICES</h2>
-          <h3 className="text-4xl md:text-5xl font-black font-headline tracking-tighter">
+        <div className="max-w-2xl mb-24 scroll-reveal">
+          <h2 className="text-[9px] font-black tracking-[0.3em] text-accent mb-6 uppercase">Services</h2>
+          <h3 className="text-4xl md:text-5xl font-black font-headline tracking-tighter leading-[1.1]">
             ARCHITECTING THE <br /> UNCONVENTIONAL.
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((s, idx) => (
             <div 
               key={idx} 
-              className="glass-card squircle p-12 group hover:translate-y-[-10px] transition-all duration-500 hover:bg-white/[0.05] scroll-reveal"
+              className="glass-card squircle p-10 group transition-all duration-500 hover:bg-white/[0.05] scroll-reveal"
             >
-              <div className="w-16 h-16 rounded-2xl bg-white/[0.05] flex items-center justify-center mb-8 border border-white/10 group-hover:border-accent/50 transition-colors">
-                <s.icon className="w-8 h-8 text-foreground group-hover:text-accent transition-colors" />
+              <div className="w-12 h-12 rounded-xl bg-white/[0.04] flex items-center justify-center mb-10 border border-white/5 group-hover:border-accent/30 transition-colors">
+                <s.icon className="w-5 h-5 text-foreground group-hover:text-accent transition-colors" />
               </div>
-              <h4 className="text-2xl font-bold font-headline mb-4">{s.title}</h4>
-              <p className="text-foreground/50 leading-relaxed max-w-sm">{s.desc}</p>
-              <div className="mt-8 h-1 w-0 group-hover:w-full bg-accent transition-all duration-700" />
+              <h4 className="text-xl font-bold font-headline mb-4 tracking-tight">{s.title}</h4>
+              <p className="text-foreground/40 text-sm leading-relaxed max-w-xs">{s.desc}</p>
+              
+              {s.hasProgress && (
+                <div className="mt-10 h-[1px] w-full bg-white/5 relative overflow-hidden">
+                  <div className="absolute inset-0 bg-accent w-2/3 shadow-[0_0_10px_rgba(70,168,199,0.5)]" />
+                </div>
+              )}
             </div>
           ))}
         </div>

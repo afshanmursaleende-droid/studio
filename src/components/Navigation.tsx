@@ -21,28 +21,28 @@ export function Navigation() {
     <header className="fixed top-8 left-0 right-0 z-50 px-6 flex justify-center pointer-events-none">
       <nav
         className={cn(
-          "pointer-events-auto transition-all duration-700 bg-black/80 backdrop-blur-[32px] border border-white/10 rounded-full flex items-center justify-between px-12 py-5 shadow-2xl",
-          isScrolled ? "w-full md:w-[900px] py-4 opacity-95" : "w-full md:w-[1000px]"
+          "pointer-events-auto transition-all duration-700 glass-nav flex items-center justify-between px-10 py-4 shadow-2xl",
+          isScrolled ? "w-full md:w-[850px] opacity-95" : "w-full md:w-[920px]"
         )}
       >
-        <Link href="/" className="text-xl font-black tracking-tighter text-white font-headline">
+        <Link href="/" className="text-lg font-black tracking-tighter text-white font-headline">
           ZENVY
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-12">
+        <div className="hidden md:flex items-center space-x-10">
           {["HOME", "ABOUT", "SERVICES", "CONTACT"].map((item) => (
             <Link
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="text-[11px] font-bold tracking-[0.2em] text-white/70 hover:text-white transition-all duration-300"
+              className="text-[10px] font-extrabold tracking-[0.25em] text-white/60 hover:text-white transition-all duration-300"
             >
               {item}
             </Link>
           ))}
           <Link 
             href="/hub" 
-            className="text-[11px] font-bold text-accent tracking-[0.2em] hover:brightness-125 transition-all"
+            className="text-[10px] font-extrabold text-accent bg-accent/10 px-4 py-1.5 rounded-full tracking-[0.25em] hover:bg-accent hover:text-white transition-all"
           >
             HUB
           </Link>
