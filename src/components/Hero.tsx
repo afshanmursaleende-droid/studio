@@ -1,33 +1,18 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Sparkles } from "lucide-react"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Hero() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg')
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Image with Overlays */}
+      {/* Background Decorative Elements */}
       <div className="absolute inset-0 z-0">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt="Hero Background"
-            fill
-            priority
-            className="object-cover opacity-30 grayscale contrast-125"
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/40 to-background" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-80" />
       </div>
 
-      {/* Background Decorative Elements */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] pointer-events-none z-1" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none z-1" />
       
@@ -60,20 +45,16 @@ export function Hero() {
         <div className="relative hidden lg:block animate-in fade-in zoom-in duration-1000 delay-500">
           <div className="relative w-full aspect-square max-w-[450px] mx-auto float-animation">
             {/* Multi-layered decorative frames */}
-            <div className="absolute inset-0 glass-card squircle rotate-6 scale-95 opacity-50" />
-            <div className="absolute inset-0 glass-card squircle -rotate-3 scale-105 opacity-30 border-accent/20" />
+            <div className="absolute inset-0 glass-card squircle rotate-6 scale-95 opacity-50 bg-gradient-to-br from-white/5 to-transparent" />
+            <div className="absolute inset-0 glass-card squircle -rotate-3 scale-105 opacity-30 border-accent/20 bg-gradient-to-tr from-accent/10 to-transparent" />
             
-            <div className="absolute inset-0 overflow-hidden squircle z-10 shadow-2xl border border-white/10">
-              {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt={heroImage.description}
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-[10000ms] hover:scale-125"
-                  data-ai-hint={heroImage.imageHint}
-                />
-              )}
+            <div className="absolute inset-0 overflow-hidden squircle z-10 shadow-2xl border border-white/10 bg-white/[0.02] flex items-center justify-center">
+              <div className="text-center p-12">
+                <div className="text-accent/20 font-black text-6xl tracking-tighter opacity-20 mb-4 select-none">
+                  ZENVY
+                </div>
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-accent/30 to-transparent mx-auto" />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-tr from-background/40 to-transparent pointer-events-none" />
             </div>
 
