@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Abstract liquid titanium waves with deep blue lighting",
-      "imageUrl": "https://picsum.photos/seed/zenvy-hero/1920/1080",
-      "imageHint": "abstract liquid metal"
+      "description": "Cinematic futuristic mountain landscape with liquid chrome rivers and neon accents",
+      "imageUrl": "https://picsum.photos/seed/zenvy-cinema/1920/1080",
+      "imageHint": "futuristic landscape"
     },
     {
       "id": "service-strategy",
