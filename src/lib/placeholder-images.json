@@ -7,6 +7,12 @@
       "imageHint": "futuristic landscape"
     },
     {
+      "id": "hero-abstract",
+      "description": "Abstract floating 3D liquid metal sculpture with glass transparency",
+      "imageUrl": "https://picsum.photos/seed/zenvy-abstract/800/800",
+      "imageHint": "liquid metal"
+    },
+    {
       "id": "service-strategy",
       "description": "Premium glass prisms reflecting marketing metrics",
       "imageUrl": "https://picsum.photos/seed/zenvy-strategy/800/600",
