@@ -41,7 +41,7 @@
 
 @layer components {
   .titanium-text-gradient {
-    background: linear-gradient(to bottom, #FFFFFF 0%, #71717A 100%);
+    background: linear-gradient(to bottom, #FFFFFF 0%, #81868E 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
