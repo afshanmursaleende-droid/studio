@@ -18,31 +18,31 @@ export function Navigation() {
   }, [])
 
   return (
-    <header className="fixed top-6 left-0 right-0 z-50 px-6 flex justify-center pointer-events-none">
+    <header className="fixed top-8 left-0 right-0 z-50 px-6 flex justify-center pointer-events-none">
       <nav
         className={cn(
-          "pointer-events-auto transition-all duration-500 glass-nav squircle flex items-center justify-between px-8 py-3",
-          isScrolled ? "w-[90%] md:w-[600px] scale-95" : "w-full md:w-[800px] scale-100"
+          "pointer-events-auto transition-all duration-700 glass-nav rounded-full flex items-center justify-between px-10 py-4",
+          isScrolled ? "w-[95%] md:w-[700px] py-3 opacity-90" : "w-full md:w-[850px]"
         )}
       >
-        <Link href="/" className="text-xl font-bold tracking-tighter text-foreground font-headline">
+        <Link href="/" className="text-xl font-black tracking-tighter text-white font-headline">
           ZENVY
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-10">
           {["HOME", "ABOUT", "SERVICES", "CONTACT"].map((item) => (
             <Link
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="text-[11px] font-semibold tracking-[0.15em] text-foreground/70 hover:text-foreground transition-opacity"
+              className="text-[10px] font-bold tracking-[0.2em] text-white/50 hover:text-white transition-all duration-300"
             >
               {item}
             </Link>
           ))}
           <Link 
             href="/hub" 
-            className="text-[11px] font-bold text-accent tracking-[0.1em] hover:brightness-125 transition-all"
+            className="text-[10px] font-bold text-accent tracking-[0.2em] hover:brightness-125 transition-all"
           >
             HUB
           </Link>
@@ -50,7 +50,7 @@ export function Navigation() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-foreground p-2"
+          className="md:hidden text-white p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -59,20 +59,20 @@ export function Navigation() {
 
       {/* Mobile Menu Backdrop */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-xl z-40 md:hidden flex flex-col items-center justify-center space-y-8 animate-in fade-in zoom-in duration-300 pointer-events-auto">
+        <div className="fixed inset-0 bg-background/95 backdrop-blur-2xl z-40 md:hidden flex flex-col items-center justify-center space-y-10 animate-in fade-in zoom-in duration-300 pointer-events-auto">
           {["HOME", "ABOUT", "SERVICES", "CONTACT", "HUB"].map((item) => (
             <Link
               key={item}
               href={item === 'HUB' ? '/hub' : `#${item.toLowerCase()}`}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-bold tracking-tighter font-headline hover:text-accent transition-colors"
+              className="text-3xl font-black tracking-tighter font-headline text-white hover:text-accent transition-colors"
             >
               {item}
             </Link>
           ))}
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="absolute top-10 right-10 p-4"
+            className="absolute top-10 right-10 p-4 text-white"
           >
             <X size={32} />
           </button>
