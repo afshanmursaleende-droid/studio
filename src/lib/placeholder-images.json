@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract liquid titanium waves with deep blue lighting",
+      "imageUrl": "https://picsum.photos/seed/zenvy-hero/1920/1080",
+      "imageHint": "abstract liquid metal"
+    },
+    {
+      "id": "service-strategy",
+      "description": "Premium glass prisms reflecting marketing metrics",
+      "imageUrl": "https://picsum.photos/seed/zenvy-strategy/800/600",
+      "imageHint": "glass abstract"
+    },
+    {
+      "id": "service-execution",
+      "description": "Sleek modern workspace with high-end tech",
+      "imageUrl": "https://picsum.photos/seed/zenvy-exec/800/600",
+      "imageHint": "modern workspace"
+    },
+    {
+      "id": "about-team",
+      "description": "Minimalist architectural detail",
+      "imageUrl": "https://picsum.photos/seed/zenvy-about/1200/800",
+      "imageHint": "minimal architecture"
+    }
+  ]
 }
