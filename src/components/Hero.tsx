@@ -1,12 +1,33 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function Hero() {
+  const bgImage = PlaceHolderImages.find(img => img.id === 'hero-bg')
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      {/* Background Image Layer */}
+      {bgImage && (
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={bgImage.imageUrl}
+            alt={bgImage.description}
+            fill
+            priority
+            className="object-cover opacity-20 grayscale brightness-[0.7]"
+            data-ai-hint={bgImage.imageHint}
+          />
+          {/* Deep gradient overlays to ensure text pop and premium feel */}
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,hsl(var(--background))_100%)] opacity-80" />
+        </div>
+      )}
+
       <div className="container relative z-10 px-6 text-center">
         {/* Established Badge */}
         <div className="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.02] mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
